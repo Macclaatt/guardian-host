@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #4FC3F7;
+            --light-blue: #E1F5FE;
+            --dark-blue: #0288D1;
+            --accent-blue: #81D4FA;
+            --white: #FFFFFF;
+            --bg-color: #FFFFFF;
+            --text-color: #333333;
+            --card-bg: #FFFFFF;
+            --section-bg: #F8F9FA;
+            --border-color: #E9ECEF;
+            --footer-bg: linear-gradient(135deg, var(--dark-blue) 0%, #01579B 100%);
+            --shadow: 0 8px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .dark-mode {
+            --primary-blue: #64B5F6;
+            --light-blue: #0D1B2A;
+            --dark-blue: #90CAF9;
+            --accent-blue: #42A5F5;
+            --bg-color: #121212;
+            --text-color: #E0E0E0;
+            --card-bg: #1E1E1E;
+            --section-bg: #1A1A1A;
+            --border-color: #333333;
+            --footer-bg: linear-gradient(135deg, #0D1B2A 0%, #1B263B 100%);
+            --shadow: 0 8px 20px rgba(0,0,0,0.4);
+            --shadow-hover: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        
+        .dark-mode .card-title {
+            color: var(--dark-blue) !important;
+        }
+        
+        .dark-mode .card-text {
+            color: white !important;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: var(--bg-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--dark-blue) !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 0 8px;
+            position: relative;
+        }
+
+        /* Slightly reduce navbar link size on desktop for better balance with brand */
+        @media (min-width: 768px) {
+            .nav-link {
+                font-size: 0.95rem;
+            }
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--dark-blue) !important;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .dark-mode-toggle:hover {
+            color: var(--primary-blue);
+            transform: rotate(15deg);
+            background-color: var(--border-color);
+        }
+
+        /* Language Selector */
+        .language-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .language-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .language-btn i {
+            margin-right: 8px;
+        }
+
+        #currentLanguage {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .language-selector {
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .language-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .language-btn:hover {
+            color: var(--primary-blue);
+            background-color: var(--border-color);
+        }
+
+        .language-btn i {
+            margin-right: 5px;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            min-width: 150px;
+            z-index: 1000;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .language-dropdown.show {
+            display: block;
+        }
+
+        .language-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .language-option:last-child {
+            border-bottom: none;
+        }
+
+        .language-option:hover {
+            background-color: var(--border-color);
+            color: var(--primary-blue);
+        }
+
+        .language-option.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .language-flag {
+            width: 24px;
+            height: 18px;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+        
+        /* Jumbotron */
+        .jumbotron {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 140px 0 100px;
+            margin-bottom: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jumbotron h1,
+        .jumbotron p {
+            color: white !important;
+        }
+
+        .dark-mode .jumbotron {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .jumbotron:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230288D1" fill-opacity="0.2" d="M0,128L48,138.7C96,149,192,171,288,165.3C384,160,480,128,576,138.7C672,149,768,203,864,208C960,213,1056,171,1152,149.3C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center bottom;
+        }
+
+        .dark-mode .jumbotron:before {
+            display: none;
+        }
+
+        .jumbotron-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Slider */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .carousel-item {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .carousel-caption {
+            background: rgba(0,0,0,0.7);
+            border-radius: 10px;
+            padding: 25px;
+            left: 10%;
+            right: 10%;
+            bottom: 20%;
+        }
+
+        .carousel-caption h3,
+        .carousel-caption h5,
+        .carousel-caption p {
+            color: #FFFFFF !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #aplikasiSlider .carousel-caption h3,
+        #aplikasiSlider .carousel-caption h5 {
+            color: #FFFFFF !important;
+            font-weight: 600;
+        }
+
+        #aplikasiSlider .carousel-caption h5,
+        #aplikasiSlider .carousel-caption p,
+        .carousel-caption h5,
+        .carousel-caption p {
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        /* Sections */
+        .section-title {
+            color: var(--dark-blue);
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--dark-blue));
+            border-radius: 2px;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .bg-light-custom {
+            background-color: var(--section-bg) !important;
+        }
+        
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+        }
+        
+        .icon-box i {
+            font-size: 35px;
+            color: white;
+        }
+        
+        /* Statistik */
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        
+        /* Info Keselamatan */
+        .safety-info {
+            background: linear-gradient(135deg, var(--section-bg) 0%, var(--card-bg) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .safety-tips {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-top: 3px solid var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        
+        .safety-tips:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .tips-icon {
+            font-size: 24px;
+            color: var(--dark-blue);
+            margin-right: 15px;
+        }
+
+        /* Tips Bahaya Section */
+        .danger-tips {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-left: 5px solid #ff6b6b;
+            border: 1px solid var(--border-color);
+        }
+        
+        .danger-tips:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .danger-icon {
+            font-size: 24px;
+            color: #ff6b6b;
+            margin-right: 15px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-blue);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bg-color);
+            border: 4px solid var(--primary-blue);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::after {
+            right: -10px;
+        }
+        
+        .right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        footer h2,
+        footer h3,
+        footer h4 {
+            color: white !important;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-blue);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--light-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Instagram screenshot styling */
+        .social-icons img.social-img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            vertical-align: middle;
+            display: inline-block;
+            margin-right: 12px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .social-icons a:hover img.social-img {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        }
+
+        /* Instagram thumbnail styling (renders as a screenshot-like rounded square) */
+        .insta-thumb {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: radial-gradient(circle at 30% 30%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            color: #fff;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            vertical-align: middle;
+            margin-right: 12px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+        }
+
+        .social-icons a:hover .insta-thumb {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        }
+
+        /* Contact Links */
+        .footer-contact-link {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-contact-link:hover {
+            color: var(--light-blue);
+        }
+
+        footer h1, 
+        footer h2, 
+        footer h3, 
+        footer h4, 
+        footer h5, 
+        footer h6,
+        footer .h1,
+        footer .h2,
+        footer .h3,
+        footer .h4,
+        footer .h5,
+        footer .h6 {
+            color: white !important;
+            font-weight: 600;
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Language change animation */
+        .lang-fade-out {
+            animation: langFadeOut 180ms ease forwards;
+        }
+
+        .lang-fade-in {
+            animation: langFadeIn 300ms ease forwards;
+        }
+
+        @keyframes langFadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.18; transform: scale(0.985); }
+        }
+
+        @keyframes langFadeIn {
+            0% { opacity: 0.18; transform: scale(0.985); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Button Styles */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.4);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.6);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 300px;
+            }
+            
+            .jumbotron {
+                padding: 120px 0 60px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .right {
+                left: 0;
+            }
+
+            .language-selector {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt me-2"></i>Guardian
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" data-key="nav.home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#aplikasi" data-key="nav.applications">Aplikasi AI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#info-keselamatan" data-key="nav.safetyInfo">Info Keselamatan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tips" data-key="nav.tips">Tips Keselamatan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tips-bahaya" data-key="nav.dangerTips">Tips Hadapi Bahaya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#masa-depan" data-key="nav.future">Masa Depan</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="language-selector">
+                            <button class="language-btn" id="languageBtn">
+                                <i class="fas fa-globe"></i>
+                                <span id="currentLanguage">ID</span>
+                            </button>
+                            <div class="language-dropdown" id="languageDropdown">
+                                <div class="language-option active" data-lang="id">
+                                    <img src="https://flagcdn.com/w20/id.png" class="language-flag" alt="ID">
+                                    ID
+                                </div>
+                                <div class="language-option" data-lang="en">
+                                    <img src="https://flagcdn.com/w40/us.png" class="language-flag" alt="US">
+                                    EN
+                                </div>
+                                <div class="language-option" data-lang="zh">
+                                    <img src="https://flagcdn.com/w40/cn.png" class="language-flag" alt="CN">
+                                    中文
+                                </div>
+                                <div class="language-option" data-lang="ja">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjAwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJtMCwwaDkwMHY2MDBoLTkwMHoiLz48Y2lyY2xlIGN4PSI0NTAiIGN5PSIzMDAiIHI9IjE4MCIgZmlsbD0iI2JjMDAyQyIvPjwvc3ZnPg==" class="language-flag" alt="JA">
+                                    日本語
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <button class="dark-mode-toggle" id="darkModeToggle" title="Switch to Dark Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Jumbotron dengan Slider -->
+    <section id="home" class="jumbotron">
+        <div class="container text-center jumbotron-content">
+            <h1 class="display-4 mb-4 fw-bold" data-key="hero.title">Teknologi AI untuk Keselamatan Manusia</h1>
+            <p class="lead mb-4" data-key="hero.subtitle">Memanfaatkan Kecerdasan Buatan untuk Mencegah Kecelakaan, Menyelamatkan Nyawa, dan Menciptakan Lingkungan yang Lebih Aman</p>
+            <a href="#aplikasi" class="btn btn-primary-custom btn-lg" data-key="hero.button">Jelajahi Teknologi</a>
+        </div>
+    </section>
+
+    <!-- Slider Aplikasi AI -->
+    <div class="container my-5">
+        <div class="carousel-container">
+            <div id="aplikasiSlider" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#aplikasiSlider" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#aplikasiSlider" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#aplikasiSlider" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#aplikasiSlider" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="carousel-caption">
+                            <h3 data-key="slider.disaster.title">Deteksi Dini Bencana Alam</h3>
+                            <p data-key="slider.disaster.description">AI menganalisis data satelit dan sensor untuk memprediksi bencana alam seperti gempa bumi, tsunami, dan banjir</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="carousel-caption">
+                            <h3 data-key="slider.security.title">Sistem Keamanan Cerdas</h3>
+                            <p data-key="slider.security.description">Teknologi pengenalan wajah dan analisis perilaku untuk mendeteksi ancaman keamanan secara real-time</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                        <div class="carousel-caption">
+                            <h3 data-key="slider.vehicle.title">Kendaraan Otonom yang Aman</h3>
+                            <p data-key="slider.vehicle.description">Mobil self-driving menggunakan AI untuk menghindari kecelakaan dan memilih rute teraman</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');">
+                        <div class="carousel-caption">
+                            <h3 data-key="slider.medical.title">Diagnosis Medis yang Akurat</h3>
+                            <p data-key="slider.medical.description">AI membantu dokter mendeteksi penyakit lebih awal dan merekomendasikan perawatan yang tepat</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#aplikasiSlider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#aplikasiSlider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplikasi AI dalam Keselamatan -->
+    <section id="aplikasi" class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in" data-key="applications.title">Aplikasi AI dalam Bidang Keselamatan</h2>
+            <div class="row">
+                <div class="col-md-4 fade-in">
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title" data-key="applications.publicSafety.title">Keamanan Publik</h5>
+                            <p class="card-text" data-key="applications.publicSafety.description">AI digunakan untuk memantau area publik, mendeteksi perilaku mencurigakan, dan mencegah kejahatan sebelum terjadi dengan analisis pola real-time.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fas fa-car-crash"></i>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title" data-key="applications.transportation.title">Keselamatan Transportasi</h5>
+                            <p class="card-text" data-key="applications.transportation.description">Sistem AI pada kendaraan dapat mendeteksi bahaya, menghindari tabrakan, dan mengoptimalkan rute perjalanan berdasarkan kondisi lalu lintas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title" data-key="applications.health.title">Keselamatan Kesehatan</h5>
+                            <p class="card-text" data-key="applications.health.description">AI membantu diagnosis penyakit, memprediksi wabah, dan mengembangkan pengobatan yang lebih efektif dengan analisis data medis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistik -->
+    <section class="py-5 bg-light-custom">
+        <div class="container">
+            <h2 class="section-title fade-in" data-key="stats.title">Dampak Positif AI pada Keselamatan</h2>
+            <div class="row">
+                <div class="col-md-3 fade-in">
+                    <div class="stat-box">
+                        <div class="stat-number">40%</div>
+                        <p data-key="stats.accidentReduction">Penurunan kecelakaan di jalan raya dengan sistem bantuan pengemudi AI</p>
+                    </div>
+                </div>
+                <div class="col-md-3 fade-in">
+                    <div class="stat-box">
+                        <div class="stat-number">60%</div>
+                        <p data-key="stats.diagnosisAccuracy">Peningkatan akurasi diagnosis penyakit kanker dengan bantuan AI</p>
+                    </div>
+                </div>
+                <div class="col-md-3 fade-in">
+                    <div class="stat-box">
+                        <div class="stat-number">30%</div>
+                        <p data-key="stats.responseTime">Pengurangan waktu respons darurat dengan sistem prediksi AI</p>
+                    </div>
+                </div>
+                <div class="col-md-3 fade-in">
+                    <div class="stat-box">
+                        <div class="stat-number">50%</div>
+                        <p data-key="stats.industrialAccidents">Penurunan kecelakaan industri dengan sistem monitoring AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Keselamatan -->
+    <section id="info-keselamatan" class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in" data-key="safetyInfo.title">Informasi Penting Keselamatan</h2>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="safety-info">
+                        <h4><i class="fas fa-exclamation-triangle me-2"></i><span data-key="safetyInfo.public.title">Keselamatan di Tempat Umum</span></h4>
+                        <p data-key="safetyInfo.public.description1">Teknologi AI telah meningkatkan keamanan di tempat umum melalui sistem pengawasan cerdas yang dapat mendeteksi perilaku mencurigakan, barang tertinggal, dan kerumunan yang berpotensi bahaya.</p>
+                        <p data-key="safetyInfo.public.description2">Dengan analisis pola pergerakan manusia, AI dapat mengidentifikasi potensi kepadatan berlebihan dan merekomendasikan langkah pencegahan sebelum situasi menjadi berbahaya.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="safety-info">
+                        <h4><i class="fas fa-house-damage me-2"></i><span data-key="safetyInfo.domestic.title">Keselamatan di Lingkungan Domestik</span></h4>
+                        <p data-key="safetyInfo.domestic.description1">Rumah pintar yang dilengkapi AI dapat mendeteksi kebocoran gas, kebakaran, dan penyusup. Sistem ini dapat mengirim peringatan langsung ke pemilik rumah dan layanan darurat.</p>
+                        <p data-key="safetyInfo.domestic.description2">AI juga dapat memantau kondisi lansia atau penyandang disabilitas, mendeteksi jatuh atau keadaan darurat medis, dan secara otomatis meminta bantuan.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6 fade-in">
+                    <div class="safety-info">
+                        <h4><i class="fas fa-industry me-2"></i><span data-key="safetyInfo.workplace.title">Keselamatan di Tempat Kerja</span></h4>
+                        <p data-key="safetyInfo.workplace.description1">Di lingkungan industri, AI memantau kepatuhan terhadap protokol keselamatan, mendeteksi potensi bahaya seperti kebocoran bahan kimia atau peralatan yang rusak.</p>
+                        <p data-key="safetyInfo.workplace.description2">Computer vision AI dapat mengidentifikasi pekerja tanpa alat pelindung diri dan mengingatkan mereka secara real-time untuk mencegah kecelakaan kerja.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="safety-info">
+                        <h4><i class="fas fa-network-wired me-2"></i><span data-key="safetyInfo.digital.title">Keselamatan Digital</span></h4>
+                        <p data-key="safetyInfo.digital.description1">AI memainkan peran penting dalam melindungi data pribadi dan sistem dari serangan siber. Dengan analisis pola ancaman, AI dapat mendeteksi dan menangani serangan sebelum menyebabkan kerusakan.</p>
+                        <p data-key="safetyInfo.digital.description2">Sistem AI juga dapat mengidentifikasi phishing, malware, dan aktivitas mencurigakan lainnya dengan akurasi yang jauh lebih tinggi daripada metode tradisional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Keselamatan -->
+    <section id="tips" class="py-5 bg-light-custom">
+        <div class="container">
+            <h2 class="section-title fade-in" data-key="tips.title">Tips Keselamatan dengan Bantuan AI</h2>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="safety-tips">
+                        <h5><i class="fas fa-lightbulb tips-icon"></i><span data-key="tips.virtualAssistant.title">Manfaatkan Asisten Virtual</span></h5>
+                        <p data-key="tips.virtualAssistant.description">Gunakan asisten virtual berbasis AI seperti Google Assistant atau Alexa untuk pengingat keselamatan, kontrol perangkat rumah pintar, dan panggilan darurat otomatis.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="safety-tips">
+                        <h5><i class="fas fa-mobile-alt tips-icon"></i><span data-key="tips.safetyApps.title">Aplikasi Keselamatan</span></h5>
+                        <p data-key="tips.safetyApps.description">Instal aplikasi keselamatan yang menggunakan AI untuk deteksi gempa, peringatan cuaca ekstrem, atau pelacakan lokasi darurat untuk keluarga Anda.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="safety-tips">
+                        <h5><i class="fas fa-car tips-icon"></i><span data-key="tips.vehicleSafety.title">Fitur Keselamatan Kendaraan</span></h5>
+                        <p data-key="tips.vehicleSafety.description">Aktifkan sistem bantuan pengemudi berbasis AI di kendaraan Anda seperti pengereman otomatis, peringatan blind spot, dan pempertahana jalur.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="safety-tips">
+                        <h5><i class="fas fa-first-aid tips-icon"></i><span data-key="tips.healthMonitor.title">Monitor Kesehatan</span></h5>
+                        <p data-key="tips.healthMonitor.description">Gunakan wearable device dengan AI untuk memantau tanda-tanda vital, mendeteksi jatuh, atau mengingatkan untuk minum obat secara teratur.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="safety-tips">
+                        <h5><i class="fas fa-lock tips-icon"></i><span data-key="tips.digitalSecurity.title">Keamanan Digital</span></h5>
+                        <p data-key="tips.digitalSecurity.description">Gunakan password manager berbasis AI yang dapat menghasilkan dan menyimpan kata sandi kuat, serta mendeteksi upaya phising.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="safety-tips">
+                        <h5><i class="fas fa-home tips-icon"></i><span data-key="tips.smartHome.title">Rumah Pintar</span></h5>
+                        <p data-key="tips.smartHome.description">Pasang sistem keamanan rumah dengan AI yang dapat membedakan antara anggota keluarga, hewan peliharaan, dan penyusup, serta mengirim peringatan yang sesuai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Menghadapi Bahaya (Tanpa AI) -->
+    <section id="tips-bahaya" class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in">Tips Menghadapi Bahaya untuk Menjaga Keselamatan</h2>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-fire-extinguisher danger-icon"></i>Kebakaran</h5>
+                        <p><strong>Pencegahan:</strong> Jangan tinggalkan kompor menyala tanpa pengawasan, periksa kabel listrik secara berkala, dan sediakan alat pemadam api.</p>
+                        <p><strong>Penanganan:</strong> Gunakan alat pemadam api untuk api kecil, evakuasi segera jika api membesar, dan hubungi pemadam kebakaran (113).</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-tint danger-icon"></i>Kebocoran Gas</h5>
+                        <p><strong>Pencegahan:</strong> Periksa selang gas secara rutin, pastikan kompor dalam kondisi baik, dan gunakan detektor gas.</p>
+                        <p><strong>Penanganan:</strong> Matikan sumber gas, buka semua jendela untuk ventilasi, jangan nyalakan api atau listrik, dan hubungi layanan darurat.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-bolt danger-icon"></i>Korsleting Listrik</h5>
+                        <p><strong>Pencegahan:</strong> Jangan membebani stopkontak, gunakan peralatan listrik yang bersertifikat, dan periksa instalasi listrik secara berkala.</p>
+                        <p><strong>Penanganan:</strong> Matikan MCB utama, jangan menyentuh peralatan yang terkena korsleting, dan hubungi teknisi listrik.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-user-secret danger-icon"></i>Pencurian/Pembobolan</h5>
+                        <p><strong>Pencegahan:</strong> Pasang kunci yang kuat, gunakan alarm keamanan, jangan biarkan rumah kosong terlihat sepi, dan kenali tetangga sekitar.</p>
+                        <p><strong>Penanganan:</strong> Jangan konfrontasi langsung, cari tempat aman, catat ciri-ciri pelaku, dan hubungi polisi (110).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-car-crash danger-icon"></i>Kecelakaan Lalu Lintas</h5>
+                        <p><strong>Pencegahan:</strong> Patuhi rambu lalu lintas, jangan ngebut, gunakan sabuk pengaman, dan hindari penggunaan ponsel saat berkendara.</p>
+                        <p><strong>Penanganan:</strong> Periksa kondisi korban, hubungi ambulans (118/119), berikan pertolongan pertama, dan amankan lokasi kejadian.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-cloud-showers-heavy danger-icon"></i>Bencana Alam</h5>
+                        <p><strong>Pencegahan:</strong> Ketahui jalur evakuasi, siapkan tas darurat, dan pantau informasi cuaca dari sumber terpercaya.</p>
+                        <p><strong>Penanganan:</strong> Ikuti instruksi evakuasi, cari tempat yang aman, bawa tas darurat, dan jangan panik.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-heartbeat danger-icon"></i>Kedaruratan Medis</h5>
+                        <p><strong>Pencegahan:</strong> Lakukan pemeriksaan kesehatan rutin, ketahui riwayat penyakit keluarga, dan siapkan obat-obatan penting.</p>
+                        <p><strong>Penanganan:</strong> Tetap tenang, hubungi ambulans (118/119), berikan pertolongan pertama sesuai kemampuan, dan siapkan informasi medis korban.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <div class="danger-tips">
+                        <h5><i class="fas fa-exclamation-triangle danger-icon"></i>Kerumunan Tidak Aman</h5>
+                        <p><strong>Pencegahan:</strong> Hindari kerumunan yang terlalu padat, perhatikan jalur keluar, dan kenali lingkungan sekitar.</p>
+                        <p><strong>Penanganan:</strong> Tetap tenang, cari jalur keluar alternatif, ikuti arahan petugas, dan jangan berlawanan dengan arus kerumunan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masa Depan AI dalam Keselamatan -->
+    <section id="masa-depan" class="py-5">
+        <div class="container">
+            <h2 class="section-title fade-in" data-key="future.title">Perkembangan AI dalam Keselamatan</h2>
+            <div class="timeline">
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content">
+                        <h5 data-key="future.2020.title">2020 - Awal Penerapan</h5>
+                        <p data-key="future.2020.description">AI mulai digunakan untuk sistem pengawasan keamanan dan diagnosis medis dasar dengan kemampuan terbatas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-content">
+                        <h5 data-key="future.2023.title">2023 - Integrasi Lebih Luas</h5>
+                        <p data-key="future.2023.description">AI terintegrasi dalam kendaraan otonom, sistem prediksi bencana, dan alat bantu diagnosis yang lebih akurat.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content">
+                        <h5 data-key="future.2025.title">2025 - Prediksi & Pencegahan</h5>
+                        <p data-key="future.2025.description">AI dapat memprediksi kecelakaan dan penyakit dengan akurasi tinggi sebelum terjadi, memungkinkan pencegahan proaktif.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-content">
+                        <h5 data-key="future.2030.title">2030 - Sistem Otonom Penuh</h5>
+                        <p data-key="future.2030.description">AI mengelola sistem keselamatan terintegrasi di kota-kota cerdas, merespons darurat secara otomatis, dan berkoordinasi antar perangkat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-shield-alt me-2"></i>Guardian</h5>
+                    <p data-key="footer.description">Platform informasi tentang penerapan Kecerdasan Buatan dalam meningkatkan keselamatan dan keamanan manusia.</p>
+                    <div class="social-icons mt-3">
+                        <a href="https://www.facebook.com/share/17niJGu5bJ/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/orang_ind0?igsh=bXZ6bWJqZGVreGw5"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@flyssky7923?si=M2Rjb7T1UkGpIdnC"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 data-key="footer.quickLinks">Link Cepat</h5>
+                    <div class="footer-links">
+                        <a href="#home" data-key="nav.home">Beranda</a>
+                        <a href="#aplikasi" data-key="nav.applications">Aplikasi AI</a>
+                        <a href="#info-keselamatan" data-key="nav.safetyInfo">Info Keselamatan</a>
+                        <a href="#tips" data-key="nav.tips">Tips Keselamatan</a>
+                        <a href="#tips-bahaya">Tips Hadapi Bahaya</a>
+                        <a href="#masa-depan" data-key="nav.future">Masa Depan</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 data-key="footer.contact">Kontak Saya</h5>
+                    <p><i class="fas fa-phone me-2"></i> <a href="tel:+6285770930035" class="footer-contact-link">(+62) 85770930035</a></p>
+                    <p><i class="fas fa-envelope me-2"></i> <a href="mailto:biasja01@gmail.com" class="footer-contact-link">Gmail</a></p>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center pt-3">
+                <p>&copy; 2025 Guardian. <span data-key="footer.rights">All rights reserved.</span> | <span data-key="footer.designed">Designed with</span> <i class="fas fa-heart" style="color: #ff6b6b;"></i> <span data-key="footer.saferWorld">for a safer world</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS untuk animasi fade-in, dark mode, dan multi bahasa -->
+    <script>
+        // Data terjemahan untuk semua bahasa
+        const translations = {
+            id: {
+                // Navigasi
+                "nav.home": "Beranda",
+                "nav.applications": "Aplikasi AI",
+                "nav.safetyInfo": "Info Keselamatan",
+                "nav.tips": "Tips Keselamatan",
+                "nav.dangerTips": "Tips Hadapi Bahaya",
+                "nav.future": "Masa Depan",
+                
+                // Hero Section
+                "hero.title": "Teknologi AI untuk Keselamatan Manusia",
+                "hero.subtitle": "Memanfaatkan Kecerdasan Buatan untuk Mencegah Kecelakaan, Menyelamatkan Nyawa, dan Menciptakan Lingkungan yang Lebih Aman",
+                "hero.button": "Jelajahi Teknologi",
+                
+                // Slider
+                "slider.disaster.title": "Deteksi Dini Bencana Alam",
+                "slider.disaster.description": "AI menganalisis data satelit dan sensor untuk memprediksi bencana alam seperti gempa bumi, tsunami, dan banjir",
+                "slider.security.title": "Sistem Keamanan Cerdas",
+                "slider.security.description": "Teknologi pengenalan wajah dan analisis perilaku untuk mendeteksi ancaman keamanan secara real-time",
+                "slider.vehicle.title": "Kendaraan Otonom yang Aman",
+                "slider.vehicle.description": "Mobil self-driving menggunakan AI untuk menghindari kecelakaan dan memilih rute teraman",
+                "slider.medical.title": "Diagnosis Medis yang Akurat",
+                "slider.medical.description": "AI membantu dokter mendeteksi penyakit lebih awal dan merekomendasikan perawatan yang tepat",
+                
+                // Aplikasi AI
+                "applications.title": "Aplikasi AI dalam Bidang Keselamatan",
+                "applications.publicSafety.title": "Keamanan Publik",
+                "applications.publicSafety.description": "AI digunakan untuk memantau area publik, mendeteksi perilaku mencurigakan, dan mencegah kejahatan sebelum terjadi dengan analisis pola real-time.",
+                "applications.transportation.title": "Keselamatan Transportasi",
+                "applications.transportation.description": "Sistem AI pada kendaraan dapat mendeteksi bahaya, menghindari tabrakan, dan mengoptimalkan rute perjalanan berdasarkan kondisi lalu lintas.",
+                "applications.health.title": "Keselamatan Kesehatan",
+                "applications.health.description": "AI membantu diagnosis penyakit, memprediksi wabah, dan mengembangkan pengobatan yang lebih efektif dengan analisis data medis.",
+                
+                // Statistik
+                "stats.title": "Dampak Positif AI pada Keselamatan",
+                "stats.accidentReduction": "Penurunan kecelakaan di jalan raya dengan sistem bantuan pengemudi AI",
+                "stats.diagnosisAccuracy": "Peningkatan akurasi diagnosis penyakit kanker dengan bantuan AI",
+                "stats.responseTime": "Pengurangan waktu respons darurat dengan sistem prediksi AI",
+                "stats.industrialAccidents": "Penurunan kecelakaan industri dengan sistem monitoring AI",
+                
+                // Info Keselamatan
+                "safetyInfo.title": "Informasi Penting Keselamatan",
+                "safetyInfo.public.title": "Keselamatan di Tempat Umum",
+                "safetyInfo.public.description1": "Teknologi AI telah meningkatkan keamanan di tempat umum melalui sistem pengawasan cerdas yang dapat mendeteksi perilaku mencurigakan, barang tertinggal, dan kerumunan yang berpotensi bahaya.",
+                "safetyInfo.public.description2": "Dengan analisis pola pergerakan manusia, AI dapat mengidentifikasi potensi kepadatan berlebihan dan merekomendasikan langkah pencegahan sebelum situasi menjadi berbahaya.",
+                "safetyInfo.domestic.title": "Keselamatan di Lingkungan Domestik",
+                "safetyInfo.domestic.description1": "Rumah pintar yang dilengkapi AI dapat mendeteksi kebocoran gas, kebakaran, dan penyusup. Sistem ini dapat mengirim peringatan langsung ke pemilik rumah dan layanan darurat.",
+                "safetyInfo.domestic.description2": "AI juga dapat memantau kondisi lansia atau penyandang disabilitas, mendeteksi jatuh atau keadaan darurat medis, dan secara otomatis meminta bantuan.",
+                "safetyInfo.workplace.title": "Keselamatan di Tempat Kerja",
+                "safetyInfo.workplace.description1": "Di lingkungan industri, AI memantau kepatuhan terhadap protokol keselamatan, mendeteksi potensi bahaya seperti kebocoran bahan kimia atau peralatan yang rusak.",
+                "safetyInfo.workplace.description2": "Computer vision AI dapat mengidentifikasi pekerja tanpa alat pelindung diri dan mengingatkan mereka secara real-time untuk mencegah kecelakaan kerja.",
+                "safetyInfo.digital.title": "Keselamatan Digital",
+                "safetyInfo.digital.description1": "AI memainkan peran penting dalam melindungi data pribadi dan sistem dari serangan siber. Dengan analisis pola ancaman, AI dapat mendeteksi dan menangani serangan sebelum menyebabkan kerusakan.",
+                "safetyInfo.digital.description2": "Sistem AI juga dapat mengidentifikasi phishing, malware, dan aktivitas mencurigakan lainnya dengan akurasi yang jauh lebih tinggi daripada metode tradisional.",
+                
+                // Tips Keselamatan
+                "tips.title": "Tips Keselamatan dengan Bantuan AI",
+                "tips.virtualAssistant.title": "Manfaatkan Asisten Virtual",
+                "tips.virtualAssistant.description": "Gunakan asisten virtual berbasis AI seperti Google Assistant atau Alexa untuk pengingat keselamatan, kontrol perangkat rumah pintar, dan panggilan darurat otomatis.",
+                "tips.safetyApps.title": "Aplikasi Keselamatan",
+                "tips.safetyApps.description": "Instal aplikasi keselamatan yang menggunakan AI untuk deteksi gempa, peringatan cuaca ekstrem, atau pelacakan lokasi darurat untuk keluarga Anda.",
+                "tips.vehicleSafety.title": "Fitur Keselamatan Kendaraan",
+                "tips.vehicleSafety.description": "Aktifkan sistem bantuan pengemudi berbasis AI di kendaraan Anda seperti pengereman otomatis, peringatan blind spot, dan pempertahana jalur.",
+                "tips.healthMonitor.title": "Monitor Kesehatan",
+                "tips.healthMonitor.description": "Gunakan wearable device dengan AI untuk memantau tanda-tanda vital, mendeteksi jatuh, atau mengingatkan untuk minum obat secara teratur.",
+                "tips.digitalSecurity.title": "Keamanan Digital",
+                "tips.digitalSecurity.description": "Gunakan password manager berbasis AI yang dapat menghasilkan dan menyimpan kata sandi kuat, serta mendeteksi upaya phising.",
+                "tips.smartHome.title": "Rumah Pintar",
+                "tips.smartHome.description": "Pasang sistem keamanan rumah dengan AI yang dapat membedakan antara anggota keluarga, hewan peliharaan, dan penyusup, serta mengirim peringatan yang sesuai.",
+                
+                // Masa Depan
+                "future.title": "Perkembangan AI dalam Keselamatan",
+                "future.2020.title": "2020 - Awal Penerapan",
+                "future.2020.description": "AI mulai digunakan untuk sistem pengawasan keamanan dan diagnosis medis dasar dengan kemampuan terbatas.",
+                "future.2023.title": "2023 - Integrasi Lebih Luas",
+                "future.2023.description": "AI terintegrasi dalam kendaraan otonom, sistem prediksi bencana, dan alat bantu diagnosis yang lebih akurat.",
+                "future.2025.title": "2025 - Prediksi & Pencegahan",
+                "future.2025.description": "AI dapat memprediksi kecelakaan dan penyakit dengan akurasi tinggi sebelum terjadi, memungkinkan pencegahan proaktif.",
+                "future.2030.title": "2030 - Sistem Otonom Penuh",
+                "future.2030.description": "AI mengelola sistem keselamatan terintegrasi di kota-kota cerdas, merespons darurat secara otomatis, dan berkoordinasi antar perangkat.",
+                
+                // Footer
+                "footer.description": "Platform informasi tentang penerapan Kecerdasan Buatan dalam meningkatkan keselamatan dan keamanan manusia.",
+                "footer.quickLinks": "Link Cepat",
+                "footer.contact": "Kontak Saya",
+                "footer.rights": "All rights reserved.",
+                "footer.designed": "Designed with",
+                "footer.saferWorld": "for a safer world"
+            },
+            en: {
+                // Navigasi
+                "nav.home": "Home",
+                "nav.applications": "AI Applications",
+                "nav.safetyInfo": "Safety Information",
+                "nav.tips": "Safety Tips",
+                "nav.dangerTips": "Danger Response Tips",
+                "nav.future": "Future",
+                
+                // Hero Section
+                "hero.title": "AI Technology for Human Safety",
+                "hero.subtitle": "Leveraging Artificial Intelligence to Prevent Accidents, Save Lives, and Create a Safer Environment",
+                "hero.button": "Explore Technology",
+                
+                // Slider
+                "slider.disaster.title": "Early Natural Disaster Detection",
+                "slider.disaster.description": "AI analyzes satellite data and sensors to predict natural disasters such as earthquakes, tsunamis, and floods",
+                "slider.security.title": "Smart Security Systems",
+                "slider.security.description": "Facial recognition technology and behavior analysis to detect security threats in real-time",
+                "slider.vehicle.title": "Safe Autonomous Vehicles",
+                "slider.vehicle.description": "Self-driving cars use AI to avoid accidents and choose the safest routes",
+                "slider.medical.title": "Accurate Medical Diagnosis",
+                "slider.medical.description": "AI helps doctors detect diseases earlier and recommend appropriate treatments",
+                
+                // Aplikasi AI
+                "applications.title": "AI Applications in Safety",
+                "applications.publicSafety.title": "Public Safety",
+                "applications.publicSafety.description": "AI is used to monitor public areas, detect suspicious behavior, and prevent crimes before they happen with real-time pattern analysis.",
+                "applications.transportation.title": "Transportation Safety",
+                "applications.transportation.description": "AI systems in vehicles can detect hazards, avoid collisions, and optimize travel routes based on traffic conditions.",
+                "applications.health.title": "Health Safety",
+                "applications.health.description": "AI assists in disease diagnosis, predicts outbreaks, and develops more effective treatments through medical data analysis.",
+                
+                // Statistik
+                "stats.title": "Positive Impact of AI on Safety",
+                "stats.accidentReduction": "Reduction in road accidents with AI driver assistance systems",
+                "stats.diagnosisAccuracy": "Increase in cancer diagnosis accuracy with AI assistance",
+                "stats.responseTime": "Reduction in emergency response time with AI prediction systems",
+                "stats.industrialAccidents": "Reduction in industrial accidents with AI monitoring systems",
+                
+                // Info Keselamatan
+                "safetyInfo.title": "Important Safety Information",
+                "safetyInfo.public.title": "Public Space Safety",
+                "safetyInfo.public.description1": "AI technology has enhanced security in public spaces through smart surveillance systems that can detect suspicious behavior, unattended items, and potentially dangerous crowds.",
+                "safetyInfo.public.description2": "By analyzing human movement patterns, AI can identify potential overcrowding and recommend preventive measures before situations become dangerous.",
+                "safetyInfo.domestic.title": "Domestic Environment Safety",
+                "safetyInfo.domestic.description1": "Smart homes equipped with AI can detect gas leaks, fires, and intruders. These systems can send immediate alerts to homeowners and emergency services.",
+                "safetyInfo.domestic.description2": "AI can also monitor the condition of elderly or disabled individuals, detect falls or medical emergencies, and automatically request assistance.",
+                "safetyInfo.workplace.title": "Workplace Safety",
+                "safetyInfo.workplace.description1": "In industrial environments, AI monitors compliance with safety protocols and detects potential hazards such as chemical leaks or faulty equipment.",
+                "safetyInfo.workplace.description2": "Computer vision AI can identify workers without personal protective equipment and alert them in real-time to prevent workplace accidents.",
+                "safetyInfo.digital.title": "Digital Safety",
+                "safetyInfo.digital.description1": "AI plays a crucial role in protecting personal data and systems from cyber attacks. Through threat pattern analysis, AI can detect and handle attacks before they cause damage.",
+                "safetyInfo.digital.description2": "AI systems can also identify phishing, malware, and other suspicious activities with much higher accuracy than traditional methods.",
+                
+                // Tips Keselamatan
+                "tips.title": "Safety Tips with AI Assistance",
+                "tips.virtualAssistant.title": "Utilize Virtual Assistants",
+                "tips.virtualAssistant.description": "Use AI-based virtual assistants like Google Assistant or Alexa for safety reminders, smart home device control, and automatic emergency calls.",
+                "tips.safetyApps.title": "Safety Applications",
+                "tips.safetyApps.description": "Install safety applications that use AI for earthquake detection, extreme weather alerts, or emergency location tracking for your family.",
+                "tips.vehicleSafety.title": "Vehicle Safety Features",
+                "tips.vehicleSafety.description": "Activate AI-based driver assistance systems in your vehicle such as automatic braking, blind spot warnings, and lane keeping.",
+                "tips.healthMonitor.title": "Health Monitoring",
+                "tips.healthMonitor.description": "Use wearable devices with AI to monitor vital signs, detect falls, or remind you to take medication regularly.",
+                "tips.digitalSecurity.title": "Digital Security",
+                "tips.digitalSecurity.description": "Use AI-based password managers that can generate and store strong passwords, as well as detect phishing attempts.",
+                "tips.smartHome.title": "Smart Home",
+                "tips.smartHome.description": "Install home security systems with AI that can distinguish between family members, pets, and intruders, and send appropriate alerts.",
+                
+                // Masa Depan
+                "future.title": "AI Development in Safety",
+                "future.2020.title": "2020 - Initial Implementation",
+                "future.2020.description": "AI began to be used for security surveillance systems and basic medical diagnosis with limited capabilities.",
+                "future.2023.title": "2023 - Wider Integration",
+                "future.2023.description": "AI integrated into autonomous vehicles, disaster prediction systems, and more accurate diagnostic tools.",
+                "future.2025.title": "2025 - Prediction & Prevention",
+                "future.2025.description": "AI can predict accidents and diseases with high accuracy before they occur, enabling proactive prevention.",
+                "future.2030.title": "2030 - Full Autonomous Systems",
+                "future.2030.description": "AI manages integrated safety systems in smart cities, automatically responds to emergencies, and coordinates between devices.",
+                
+                // Footer
+                "footer.description": "Information platform about the implementation of Artificial Intelligence in improving human safety and security.",
+                "footer.quickLinks": "Quick Links",
+                "footer.contact": "Contact Me",
+                "footer.rights": "All rights reserved.",
+                "footer.designed": "Designed with",
+                "footer.saferWorld": "for a safer world"
+            },
+            zh: {
+                // Navigasi
+                "nav.home": "首页",
+                "nav.applications": "AI应用",
+                "nav.safetyInfo": "安全信息",
+                "nav.tips": "安全提示",
+                "nav.dangerTips": "危险应对技巧",
+                "nav.future": "未来展望",
+                
+                // Hero Section
+                "hero.title": "人工智能技术保障人类安全",
+                "hero.subtitle": "利用人工智能预防事故、拯救生命、创造更安全的环境",
+                "hero.button": "探索技术",
+                
+                // Slider
+                "slider.disaster.title": "自然灾害早期检测",
+                "slider.disaster.description": "AI分析卫星数据和传感器来预测地震、海啸和洪水等自然灾害",
+                "slider.security.title": "智能安全系统",
+                "slider.security.description": "人脸识别技术和行为分析实时检测安全威胁",
+                "slider.vehicle.title": "安全自动驾驶车辆",
+                "slider.vehicle.description": "自动驾驶汽车使用AI避免事故并选择最安全路线",
+                "slider.medical.title": "精准医疗诊断",
+                "slider.medical.description": "AI帮助医生更早检测疾病并推荐适当治疗方案",
+                
+                // Aplikasi AI
+                "applications.title": "AI在安全领域的应用",
+                "applications.publicSafety.title": "公共安全",
+                "applications.publicSafety.description": "AI用于监控公共区域，检测可疑行为，并通过实时模式分析预防犯罪发生。",
+                "applications.transportation.title": "交通安全",
+                "applications.transportation.description": "车辆中的AI系统可以检测危险、避免碰撞，并根据交通状况优化行驶路线。",
+                "applications.health.title": "健康安全",
+                "applications.health.description": "AI通过医疗数据分析协助疾病诊断、预测疫情爆发并开发更有效的治疗方法。",
+                
+                // Statistik
+                "stats.title": "AI对安全的积极影响",
+                "stats.accidentReduction": "AI驾驶辅助系统减少道路事故",
+                "stats.diagnosisAccuracy": "AI辅助提高癌症诊断准确性",
+                "stats.responseTime": "AI预测系统缩短应急响应时间",
+                "stats.industrialAccidents": "AI监控系统减少工业事故",
+                
+                // Info Keselamatan
+                "safetyInfo.title": "重要安全信息",
+                "safetyInfo.public.title": "公共场所安全",
+                "safetyInfo.public.description1": "AI技术通过智能监控系统增强了公共场所的安全性，这些系统可以检测可疑行为、无人看管的物品和潜在危险的人群聚集。",
+                "safetyInfo.public.description2": "通过分析人类移动模式，AI可以识别潜在的过度拥挤情况，并在情况变得危险之前推荐预防措施。",
+                "safetyInfo.domestic.title": "家庭环境安全",
+                "safetyInfo.domestic.description1": "配备AI的智能家居可以检测燃气泄漏、火灾和入侵者。这些系统可以立即向房主和紧急服务发送警报。",
+                "safetyInfo.domestic.description2": "AI还可以监测老年人或残疾人的状况，检测跌倒或医疗紧急情况，并自动请求援助。",
+                "safetyInfo.workplace.title": "工作场所安全",
+                "safetyInfo.workplace.description1": "在工业环境中，AI监控安全规程的遵守情况，并检测化学泄漏或设备故障等潜在危险。",
+                "safetyInfo.workplace.description2": "计算机视觉AI可以识别未佩戴个人防护装备的工人，并实时提醒他们以防止工作场所事故。",
+                "safetyInfo.digital.title": "数字安全",
+                "safetyInfo.digital.description1": "AI在保护个人数据和系统免受网络攻击方面发挥着关键作用。通过威胁模式分析，AI可以在攻击造成损害之前检测和处理它们。",
+                "safetyInfo.digital.description2": "AI系统还可以以比传统方法高得多的准确性识别网络钓鱼、恶意软件和其他可疑活动。",
+                
+                // Tips Keselamatan
+                "tips.title": "AI辅助安全提示",
+                "tips.virtualAssistant.title": "利用虚拟助手",
+                "tips.virtualAssistant.description": "使用基于AI的虚拟助手（如Google Assistant或Alexa）进行安全提醒、智能家居设备控制和自动紧急呼叫。",
+                "tips.safetyApps.title": "安全应用程序",
+                "tips.safetyApps.description": "安装使用AI进行地震检测、极端天气警报或家庭紧急位置跟踪的安全应用程序。",
+                "tips.vehicleSafety.title": "车辆安全功能",
+                "tips.vehicleSafety.description": "在您的车辆中激活基于AI的驾驶辅助系统，如自动制动、盲点警告和车道保持。",
+                "tips.healthMonitor.title": "健康监测",
+                "tips.healthMonitor.description": "使用带有AI的可穿戴设备监测生命体征、检测跌倒或提醒您定期服药。",
+                "tips.digitalSecurity.title": "数字安全",
+                "tips.digitalSecurity.description": "使用基于AI的密码管理器，可以生成和存储强密码，并检测网络钓鱼尝试。",
+                "tips.smartHome.title": "智能家居",
+                "tips.smartHome.description": "安装带有AI的家庭安全系统，可以区分家庭成员、宠物和入侵者，并发送适当的警报。",
+                
+                // Masa Depan
+                "future.title": "AI在安全领域的发展",
+                "future.2020.title": "2020年 - 初步应用",
+                "future.2020.description": "AI开始用于安全监控系统和基础医疗诊断，能力有限。",
+                "future.2023.title": "2023年 - 更广泛集成",
+                "future.2023.description": "AI集成到自动驾驶车辆、灾害预测系统和更准确的诊断工具中。",
+                "future.2025.title": "2025年 - 预测与预防",
+                "future.2025.description": "AI可以在事故发生前高精度预测事故和疾病，实现主动预防。",
+                "future.2030.title": "2030年 - 完全自主系统",
+                "future.2030.description": "AI管理智慧城市中的集成安全系统，自动响应紧急情况并在设备间协调。",
+                
+                // Footer
+                "footer.description": "关于人工智能在提高人类安全和保障方面实施的信息平台。",
+                "footer.quickLinks": "快速链接",
+                "footer.contact": "联系我",
+                "footer.rights": "保留所有权利。",
+                "footer.designed": "用心设计",
+                "footer.saferWorld": "为了更安全的世界"
+            },
+            ja: {
+                // Navigasi
+                "nav.home": "ホーム",
+                "nav.applications": "AIアプリケーション",
+                "nav.safetyInfo": "安全情報",
+                "nav.tips": "安全のヒント",
+                "nav.dangerTips": "危険対応のヒント",
+                "nav.future": "将来展望",
+                
+                // Hero Section
+                "hero.title": "人間の安全のためのAI技術",
+                "hero.subtitle": "人工知能を活用して事故を防止し、命を救い、より安全な環境を創り出す",
+                "hero.button": "技術を探る",
+                
+                // Slider
+                "slider.disaster.title": "自然災害の早期検出",
+                "slider.disaster.description": "AIが衛星データとセンサーを分析して、地震、津波、洪水などの自然災害を予測します",
+                "slider.security.title": "スマートセキュリティシステム",
+                "slider.security.description": "顔認識技術と行動分析により、セキュリティ脅威をリアルタイムで検出",
+                "slider.vehicle.title": "安全な自動運転車両",
+                "slider.vehicle.description": "自動運転車はAIを使用して事故を回避し、最も安全なルートを選択します",
+                "slider.medical.title": "正確な医療診断",
+                "slider.medical.description": "AIが医師を支援して疾患を早期に検出し、適切な治療法を推奨します",
+                
+                // Aplikasi AI
+                "applications.title": "安全分野におけるAIアプリケーション",
+                "applications.publicSafety.title": "公共安全",
+                "applications.publicSafety.description": "AIは公共エリアの監視、不審な行動の検出、リアルタイムのパターン分析による犯罪の事前防止に使用されます。",
+                "applications.transportation.title": "交通安全",
+                "applications.transportation.description": "車両内のAIシステムは、危険の検出、衝突の回避、交通状況に基づいた走行ルートの最適化が可能です。",
+                "applications.health.title": "健康安全",
+                "applications.health.description": "AIは医療データ分析を通じて、疾患診断の支援、感染症発生の予測、より効果的な治療法の開発を支援します。",
+                
+                // Statistik
+                "stats.title": "安全に対するAIのポジティブな影響",
+                "stats.accidentReduction": "AI運転支援システムによる交通事故の減少",
+                "stats.diagnosisAccuracy": "AI支援による癌診断精度の向上",
+                "stats.responseTime": "AI予測システムによる緊急対応時間の短縮",
+                "stats.industrialAccidents": "AI監視システムによる産業事故の減少",
+                
+                // Info Keselamatan
+                "safetyInfo.title": "重要な安全情報",
+                "safetyInfo.public.title": "公共空間の安全",
+                "safetyInfo.public.description1": "AI技術は、不審な行動、放置された物品、潜在的に危険な群衆を検出できるスマート監視システムを通じて、公共空間のセキュリティを強化しました。",
+                "safetyInfo.public.description2": "人間の移動パターンを分析することで、AIは潜在的な過密状態を識別し、状況が危険になる前に予防措置を推奨できます。",
+                "safetyInfo.domestic.title": "家庭環境の安全",
+                "safetyInfo.domestic.description1": "AIを搭載したスマートホームは、ガス漏れ、火災、侵入者を検出できます。これらのシステムは、住宅所有者と緊急サービスに即座に警告を送信します。",
+                "safetyInfo.domestic.description2": "AIはまた、高齢者や障害者の状態を監視し、転倒や医療緊急事態を検出し、自動的に支援を要請できます。",
+                "safetyInfo.workplace.title": "職場の安全",
+                "safetyInfo.workplace.description1": "産業環境では、AIが安全プロトコルの遵守を監視し、化学物質漏れや故障した設備などの潜在的な危険を検出します。",
+                "safetyInfo.workplace.description2": "コンピュータビジョンAIは、個人用保護具を着用していない労働者を識別し、職場事故を防止するためにリアルタイムで警告できます。",
+                "safetyInfo.digital.title": "デジタルセキュリティ",
+                "safetyInfo.digital.description1": "AIは、個人データとシステムをサイバー攻撃から保護する上で重要な役割を果たします。脅威パターン分析を通じて、AIは損害が発生する前に攻撃を検出して処理できます。",
+                "safetyInfo.digital.description2": "AIシステムはまた、従来の方法よりもはるかに高い精度でフィッシング、マルウェア、その他の不審な活動を識別できます。",
+                
+                // Tips Keselamatan
+                "tips.title": "AI支援による安全のヒント",
+                "tips.virtualAssistant.title": "仮想アシスタントの活用",
+                "tips.virtualAssistant.description": "Google AssistantやAlexaなどのAIベースの仮想アシスタントを使用して、安全リマインダー、スマートホームデバイス制御、自動緊急通報を行います。",
+                "tips.safetyApps.title": "安全アプリケーション",
+                "tips.safetyApps.description": "地震検出、異常気象警報、家族の緊急位置追跡にAIを使用する安全アプリケーションをインストールします。",
+                "tips.vehicleSafety.title": "車両安全機能",
+                "tips.vehicleSafety.description": "自動ブレーキ、ブラインドスポット警告、車線維持などのAIベースの運転支援システムを車両で有効にします。",
+                "tips.healthMonitor.title": "健康モニタリング",
+                "tips.healthMonitor.description": "AI搭載のウェアラブルデバイスを使用して、バイタルサインの監視、転倒の検出、定期的な服薬のリマインダーを行います。",
+                "tips.digitalSecurity.title": "デジタルセキュリティ",
+                "tips.digitalSecurity.description": "強力なパスワードを生成・保存し、フィッシングの試みを検出できるAIベースのパスワードマネージャーを使用します。",
+                "tips.smartHome.title": "スマートホーム",
+                "tips.smartHome.description": "家族、ペット、侵入者を区別し、適切な警告を送信できるAI搭載のホームセキュリティシステムを設置します。",
+                
+                // Masa Depan
+                "future.title": "安全分野におけるAIの発展",
+                "future.2020.title": "2020年 - 初期導入",
+                "future.2020.description": "AIがセキュリティ監視システムと基本的な医療診断に使用され始め、能力は限られていました。",
+                "future.2023.title": "2023年 - より広範な統合",
+                "future.2023.description": "AIが自動運転車、災害予測システム、より正確な診断ツールに統合されました。",
+                "future.2025.title": "2025年 - 予測と予防",
+                "future.2025.description": "AIは、事故や疾患が発生する前に高精度で予測し、積極的な予防を可能にします。",
+                "future.2030.title": "2030年 - 完全自律システム",
+                "future.2030.description": "AIがスマートシティの統合安全システムを管理し、緊急事態に自動対応し、デバイス間で調整します。",
+                
+                // Footer
+                "footer.description": "人間の安全とセキュリティ向上における人工知能の実装に関する情報プラットフォーム。",
+                "footer.quickLinks": "クイックリンク",
+                "footer.contact": "連絡先",
+                "footer.rights": "全著作権所有。",
+                "footer.designed": "心を込めてデザイン",
+                "footer.saferWorld": "より安全な世界のために"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dark Mode Functionality
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            
+            // Check for saved dark mode preference
+            const isDarkMode = localStorage.getItem('darkMode') === 'enabled';
+            
+            // Apply dark mode if previously enabled
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                darkModeToggle.setAttribute('title', 'Switch to Light Mode');
+            }
+            
+            // Toggle dark mode
+            darkModeToggle.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                
+                if (body.classList.contains('dark-mode')) {
+                    localStorage.setItem('darkMode', 'enabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    darkModeToggle.setAttribute('title', 'Switch to Light Mode');
+                } else {
+                    localStorage.setItem('darkMode', 'disabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    darkModeToggle.setAttribute('title', 'Switch to Dark Mode');
+                }
+            });
+
+            // Language Selector Functionality
+            const languageBtn = document.getElementById('languageBtn');
+            const languageDropdown = document.getElementById('languageDropdown');
+            const currentLanguage = document.getElementById('currentLanguage');
+            const languageOptions = document.querySelectorAll('.language-option');
+
+            // Check for saved language preference
+            const savedLanguage = localStorage.getItem('language') || 'id';
+            changeLanguage(savedLanguage);
+
+            // Toggle language dropdown
+            languageBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                languageDropdown.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                languageDropdown.classList.remove('show');
+            });
+
+            // Language selection
+            languageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    changeLanguage(lang);
+                    languageDropdown.classList.remove('show');
+                    
+                    // Update active state
+                    languageOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Function to change language with a small animation
+            function changeLanguage(lang) {
+                const bodyEl = document.body;
+
+                // Start fade-out animation
+                bodyEl.classList.add('lang-fade-out');
+
+                // Wait for the fade-out to progress, then update texts and fade in
+                setTimeout(() => {
+                    // Update current language display (use short codes)
+                    const langCodes = { id: 'ID', en: 'EN', zh: 'CN', ja: 'JPN' };
+                    currentLanguage.textContent = langCodes[lang] || lang.toUpperCase();
+
+                    // Update all elements with data-key attribute
+                    document.querySelectorAll('[data-key]').forEach(element => {
+                        const key = element.getAttribute('data-key');
+                        if (translations[lang] && translations[lang][key]) {
+                            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                                element.value = translations[lang][key];
+                            } else {
+                                element.textContent = translations[lang][key];
+                            }
+                        }
+                    });
+
+                    // Update HTML lang attribute
+                    document.documentElement.lang = lang;
+
+                    // Save language preference
+                    localStorage.setItem('language', lang);
+
+                    // Replace fade-out with fade-in for a smooth reveal
+                    bodyEl.classList.remove('lang-fade-out');
+                    bodyEl.classList.add('lang-fade-in');
+                    setTimeout(() => {
+                        bodyEl.classList.remove('lang-fade-in');
+                    }, 350);
+                }, 180);
+            }
+            
+            
+            // Animasi fade-in saat scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Jalankan sekali saat halaman dimuat
+            fadeInOnScroll();
+            
+            // Jalankan saat scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Smooth scroll untuk navigasi
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+
+            // Navbar background saat scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if(window.scrollY > 50) {
+                    navbar.style.backgroundColor = body.classList.contains('dark-mode') ? 'rgba(18, 18, 18, 0.95)' : 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                    navbar.style.padding = '10px 0';
+                } else {
+                    navbar.style.backgroundColor = body.classList.contains('dark-mode') ? 'var(--bg-color)' : 'var(--white)';
+                    navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)';
+                    navbar.style.padding = '15px 0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
